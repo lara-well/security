@@ -23,7 +23,7 @@ use function Laravel\Prompts\text;
  */
 final class GrantRoleCommand extends Command
 {
-    protected $signature = 'security:grant
+    protected $signature = 'larawell:security:grant
         {email : E-mail of the account}
         {role : Name of the role (it must exist for the guard of the account)}
         {--create : Create the account when there is none (asks for the name and the password)}

@@ -18,7 +18,7 @@ function passwordLabel(): string
 it('grants a role to an account with a verified e-mail', function (): void {
     $user = User::query()->create(['name' => 'Eva', 'email' => 'eva@example.com', 'email_verified_at' => now()]);
 
-    $this->artisan('security:grant', ['email' => 'Eva@Example.com', 'role' => 'admin'])
+    $this->artisan('larawell:security:grant', ['email' => 'Eva@Example.com', 'role' => 'admin'])
         ->expectsOutputToContain(__('security::grant.role_granted', ['email' => 'eva@example.com', 'role' => 'admin']))
         ->assertSuccessful();
 
@@ -28,13 +28,13 @@ it('grants a role to an account with a verified e-mail', function (): void {
 it('refuses an unverified e-mail unless the operator verifies it', function (): void {
     $user = User::query()->create(['name' => 'Eva', 'email' => 'eva@example.com']);
 
-    $this->artisan('security:grant', ['email' => 'eva@example.com', 'role' => 'admin'])
+    $this->artisan('larawell:security:grant', ['email' => 'eva@example.com', 'role' => 'admin'])
         ->expectsOutputToContain(__('security::grant.email_not_verified', ['email' => 'eva@example.com']))
         ->assertFailed();
 
     expect($user->fresh()?->hasRole('admin'))->toBeFalse();
 
-    $this->artisan('security:grant', ['email' => 'eva@example.com', 'role' => 'admin', '--verify' => true])
+    $this->artisan('larawell:security:grant', ['email' => 'eva@example.com', 'role' => 'admin', '--verify' => true])
         ->assertSuccessful();
 
     expect($user->fresh()?->hasRole('admin'))->toBeTrue()
@@ -45,7 +45,7 @@ it('revokes a role', function (): void {
     $user = User::query()->create(['name' => 'Eva', 'email' => 'eva@example.com', 'email_verified_at' => now()]);
     $user->assignRole('admin');
 
-    $this->artisan('security:grant', ['email' => 'eva@example.com', 'role' => 'admin', '--revoke' => true])
+    $this->artisan('larawell:security:grant', ['email' => 'eva@example.com', 'role' => 'admin', '--revoke' => true])
         ->assertSuccessful();
 
     expect($user->fresh()?->hasRole('admin'))->toBeFalse();
@@ -54,13 +54,13 @@ it('revokes a role', function (): void {
 it('names the existing roles when the role is unknown', function (): void {
     User::query()->create(['name' => 'Eva', 'email' => 'eva@example.com', 'email_verified_at' => now()]);
 
-    $this->artisan('security:grant', ['email' => 'eva@example.com', 'role' => 'owner'])
+    $this->artisan('larawell:security:grant', ['email' => 'eva@example.com', 'role' => 'owner'])
         ->expectsOutputToContain(__('security::grant.role_not_found', ['role' => 'owner', 'guard' => 'web', 'roles' => 'admin']))
         ->assertFailed();
 });
 
 it('creates nothing for an unknown e-mail without --create', function (): void {
-    $this->artisan('security:grant', ['email' => 'new@example.com', 'role' => 'admin'])
+    $this->artisan('larawell:security:grant', ['email' => 'new@example.com', 'role' => 'admin'])
         ->expectsOutputToContain(__('security::grant.user_not_found', ['email' => 'new@example.com']))
         ->assertFailed();
 
@@ -68,7 +68,7 @@ it('creates nothing for an unknown e-mail without --create', function (): void {
 });
 
 it('creates the account with the password typed into the prompt', function (): void {
-    $this->artisan('security:grant', ['email' => 'new@example.com', 'role' => 'admin', '--create' => true, '--verify' => true])
+    $this->artisan('larawell:security:grant', ['email' => 'new@example.com', 'role' => 'admin', '--create' => true, '--verify' => true])
         ->expectsQuestion(__('security::grant.name'), 'New Admin')
         ->expectsQuestion(passwordLabel(), 'eight-88')
         ->expectsQuestion(__('security::grant.password_again'), 'eight-88')
@@ -83,7 +83,7 @@ it('creates the account with the password typed into the prompt', function (): v
 });
 
 it('saves nothing when the two passwords differ', function (): void {
-    $this->artisan('security:grant', ['email' => 'new@example.com', 'role' => 'admin', '--create' => true])
+    $this->artisan('larawell:security:grant', ['email' => 'new@example.com', 'role' => 'admin', '--create' => true])
         ->expectsQuestion(__('security::grant.name'), 'New Admin')
         ->expectsQuestion(passwordLabel(), 'eight-88')
         ->expectsQuestion(__('security::grant.password_again'), 'eight-99')
@@ -94,7 +94,7 @@ it('saves nothing when the two passwords differ', function (): void {
 });
 
 it('refuses a password shorter than eight characters', function (): void {
-    $this->artisan('security:grant', ['email' => 'new@example.com', 'role' => 'admin', '--create' => true])
+    $this->artisan('larawell:security:grant', ['email' => 'new@example.com', 'role' => 'admin', '--create' => true])
         ->expectsQuestion(__('security::grant.name'), 'New Admin')
         ->expectsQuestion(passwordLabel(), 'seven-7')
         ->expectsOutputToContain(__('security::grant.password_short', ['min' => 8]))
@@ -106,7 +106,7 @@ it('refuses a password shorter than eight characters', function (): void {
 it('sets a new password of an existing account', function (): void {
     $user = User::query()->create(['name' => 'Eva', 'email' => 'eva@example.com', 'email_verified_at' => now(), 'password' => 'old-password']);
 
-    $this->artisan('security:grant', ['email' => 'eva@example.com', 'role' => 'admin', '--password' => true])
+    $this->artisan('larawell:security:grant', ['email' => 'eva@example.com', 'role' => 'admin', '--password' => true])
         ->expectsQuestion(passwordLabel(), 'a-new-secret')
         ->expectsQuestion(__('security::grant.password_again'), 'a-new-secret')
         ->assertSuccessful();

@@ -1,8 +1,8 @@
 {
     "name": "lara-well/security",
-    "description": "Roles and permissions of spatie/laravel-permission with the key type of lara-well/base (ULID, UUID or auto-increment): the models, the migration of the tables and the security:grant command.",
+    "description": "Roles and permissions of spatie/laravel-permission with the key type of lara-well/base (ULID, UUID or auto-increment): the models, the migration of the tables and the larawell:security:grant command.",
     "type": "library",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "MIT",
     "keywords": [
         "laravel",

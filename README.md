@@ -6,7 +6,7 @@ Roles and permissions of [spatie/laravel-permission](https://github.com/spatie/l
 - The models `Larawell\Security\Models\Role` and `Permission` (`HasKey` of lara-well/base).
 - `permission.models.role` and `permission.models.permission` point at these models unless the application chose its own.
 
-- `php artisan security:grant` gives an account a role on the server (the first administrator, a new owner), creates the account or sets its password.
+- `php artisan larawell:security:grant` gives an account a role on the server (the first administrator, a new owner), creates the account or sets its password.
 
 What roles exist and what they may do is the application's business: name them in a subclass and point the config at it.
 
@@ -28,11 +28,11 @@ final class Role extends \Larawell\Security\Models\Role
 ## Granting a role
 
 ```bash
-php artisan security:grant eva@example.com admin                      # existing account with a verified e-mail
-php artisan security:grant eva@example.com admin --verify             # the operator confirms the e-mail first
-php artisan security:grant new@example.com owner --create --verify    # asks for the name and the password
-php artisan security:grant eva@example.com admin --password           # also sets a new password
-php artisan security:grant eva@example.com admin --revoke
+php artisan larawell:security:grant eva@example.com admin                      # existing account with a verified e-mail
+php artisan larawell:security:grant eva@example.com admin --verify             # the operator confirms the e-mail first
+php artisan larawell:security:grant new@example.com owner --create --verify    # asks for the name and the password
+php artisan larawell:security:grant eva@example.com admin --password           # also sets a new password
+php artisan larawell:security:grant eva@example.com admin --revoke
 ```
 
 - The account comes from `auth.providers.users.model` (an Eloquent model with the `HasRoles` trait); the role must exist for the guard of that model, otherwise the command lists the roles there are.
