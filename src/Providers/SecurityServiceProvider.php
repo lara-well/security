@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Larawell\Security\Providers;
 
 use Illuminate\Contracts\Config\Repository;
+use Larawell\Security\Console\GrantRoleCommand;
 use Larawell\Security\Models\Permission;
 use Larawell\Security\Models\Role;
 use Spatie\LaravelPackageTools\Package;
@@ -18,6 +19,9 @@ final class SecurityServiceProvider extends PackageServiceProvider
     {
         $package
             ->name('security')
+            ->hasConfigFile()
+            ->hasTranslations()
+            ->hasCommand(GrantRoleCommand::class)
             ->hasMigrations(['2026_01_01_000001_create_permission_tables'])
             ->runsMigrations();
     }

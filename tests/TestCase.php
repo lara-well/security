@@ -34,6 +34,8 @@ abstract class TestCase extends Orchestra
         ]);
         $app['config']->set('auth.providers.users.model', User::class);
         $app['config']->set('cache.default', 'array');
+        // spatie/laravel-activitylog is not part of the suite.
+        $app['config']->set('security.log_name', null);
     }
 
     protected function defineDatabaseMigrations(): void
@@ -41,6 +43,9 @@ abstract class TestCase extends Orchestra
         Schema::create('users', function ($table): void {
             Keys::primary($table);
             $table->string('name')->nullable();
+            $table->string('email')->nullable()->unique();
+            $table->string('password')->nullable();
+            $table->dateTimeTz('email_verified_at')->nullable();
             $table->dateTimeTz('created_at')->nullable();
             $table->dateTimeTz('updated_at')->nullable();
         });

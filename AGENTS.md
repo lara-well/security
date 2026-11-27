@@ -1,9 +1,10 @@
 # Rules for AI agents: lara-well/security
 
-- Namespace `Larawell\Security\`, PHP ^8.5, Laravel 13, spatie/laravel-permission ^8.5, Pest + Orchestra Testbench (SQLite in memory).
-- The package holds only what every application shares: the permission tables with the key type of lara-well/base (`Keys` helpers, never `ulid()` by hand) and the `Role`/`Permission` models with `HasKey`. Role names, guards, who may do what and commands that create accounts belong to the application.
+- Namespace `Larawell\Security\`, PHP ^8.5, Laravel 13, spatie/laravel-permission ^8.5, Pest + Orchestra Testbench (SQLite in memory, activity log off).
+- The package holds only what every application shares: the permission tables with the key type of lara-well/base (`Keys` helpers, never `ulid()` by hand), the `Role`/`Permission` models with `HasKey` and `security:grant` (role to an account, optional account creation, password and e-mail verification). Role names, guards and who may do what belong to the application.
+- `security:grant` never takes a password as an argument or option: only the prompt, twice. It works with any `auth.providers.users.model` that has `HasRoles`; keep it free of assumptions about the columns beyond `email`, `password`, optional `name` and `email_verified_at`.
 - The migration must stay safe for applications that created the tables before: it returns when the `permissions` table exists.
-- No user-facing text so far; if one comes, translation keys in English under `security::`, files in `resources/lang/{en,sk}`.
+- No hardcoded text: translation keys in English under `security::`, files in `resources/lang/{en,sk}` (Slovak formal address); a test checks that both have the same keys.
 - The service provider lives in `src/Providers/` (namespace `…\Providers`), like in every lara-well package.
 - Before a commit: `composer test`, `composer analyse` (Larastan level 8), `composer format`.
 
